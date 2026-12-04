@@ -32,6 +32,8 @@ ENV ML_SERVICE_URL $ML_SERVICE_URL
 ARG WEBSITE_URL=https://tib.amssoft.com.br
 ENV WEBSITE_URL=$WEBSITE_URL
 
+ARG NEXT_BUILD_CPUS=2
+ARG BUILD_NODE_MAX_OLD_SPACE_SIZE=5120
 RUN find scripts -name '*.sh' -exec sed -i 's/\r$//' {} + && npm run build
 
 RUN npm prune --production
