@@ -3,8 +3,8 @@ FROM node:24.22
 WORKDIR /usr/src/frontend
 
 # Install dependencies first
-COPY package*.json ./
-RUN npm install --unsafe-perm
+COPY package*.json .npmrc ./
+RUN npm ci
 
 COPY . .
 
@@ -29,10 +29,10 @@ ENV PDF_SERVICE_URL $PDF_SERVICE_URL
 ARG ML_SERVICE_URL=https://ml.opencollective.com
 ENV ML_SERVICE_URL $ML_SERVICE_URL
 
-ARG API_KEY=09u624Pc9F47zoGLlkg1TBSbOl2ydSAq
-ENV API_KEY $API_KEY
+ARG WEBSITE_URL=https://tib.amssoft.com.br
+ENV WEBSITE_URL=$WEBSITE_URL
 
-RUN npm run build
+RUN find scripts -name '*.sh' -exec sed -i 's/\r$//' {} + && npm run build
 
 RUN npm prune --production
 
