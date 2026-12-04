@@ -256,7 +256,7 @@ class UserSecurity extends React.Component<UserSecurityProps, UserSecurityState>
     if (data.error || !account) {
       return (
         <MessageBox type="error" withIcon>
-          <FormattedMessage defaultMessage="Could not load security settings. Please try again." id="TIBSecurityLoadError" />
+          <FormattedMessage defaultMessage="Something went wrong" id="SectionError.Title" />
         </MessageBox>
       );
     }
