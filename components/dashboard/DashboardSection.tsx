@@ -6,6 +6,7 @@ import useLoggedInUser from '../../lib/hooks/useLoggedInUser';
 import type { DashboardQuery } from '@/lib/graphql/types/v2/graphql';
 
 import Container from '../Container';
+import UserSecurity from '../edit-collective/sections/UserSecurity';
 import { KYCRequests } from '../kyc/dashboard/KYCRequests';
 import LoadingPlaceholder from '../LoadingPlaceholder';
 import NotFound from '../NotFound';
@@ -206,6 +207,21 @@ const DashboardSection = ({ account, isLoading, section, subpath }: DashboardSec
       <div className="w-full">
         <DashboardErrorBoundary>
           <RootComponent subpath={subpath} isDashboard />
+        </DashboardErrorBoundary>
+      </div>
+    );
+  }
+
+  if (section === ALL_SECTIONS.USER_SECURITY) {
+    if (account.type !== 'INDIVIDUAL' || LoggedInUser?.collective.slug !== account.slug) {
+      return <NotFound />;
+    }
+
+    return (
+      <div className="mx-auto w-full max-w-(--breakpoint-md)">
+        <DashboardHeader className="mb-2" title={formatMessage(SECTION_LABELS[section])} />
+        <DashboardErrorBoundary>
+          <UserSecurity slug={account.slug} />
         </DashboardErrorBoundary>
       </div>
     );

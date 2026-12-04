@@ -123,7 +123,7 @@ export function getCollectiveImage(collective, params: CollectiveImageParams = {
     }
   }
 
-  return createCollectiveImageUrl(collective, { ...params });
+  return getEnvVar('DEFAULT_AVATAR_URL') || createCollectiveImageUrl(collective, { ...params });
 }
 
 export function isImageServiceUrl(url: string): boolean {

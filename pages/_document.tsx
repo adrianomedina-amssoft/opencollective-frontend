@@ -151,6 +151,7 @@ export default class IntlDocument extends Document<IntlDocumentProps> {
     // Please, NEVER SECRETS!
     props.__NEXT_DATA__.env = pick(process.env, [
       'IMAGES_URL',
+      'DEFAULT_AVATAR_URL',
       'PAYPAL_ENVIRONMENT',
       'STRIPE_KEY',
       'SENTRY_DSN',

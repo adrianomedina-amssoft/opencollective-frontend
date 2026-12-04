@@ -31,7 +31,7 @@ type UserSecurityProps = {
   };
   login?: (token: string) => Promise<unknown>;
   refetchLoggedInUser?: () => Promise<unknown>;
-  data?: { individual?: unknown; loading?: boolean };
+  data?: { individual?: unknown; loading?: boolean; error?: Error };
   slug?: string;
 };
 
@@ -67,7 +67,7 @@ class UserSecurity extends React.Component<UserSecurityProps, UserSecurityState>
     if (window.location.hash && !this.hasTriggeredScroll && !this.props.data.loading) {
       this.hasTriggeredScroll = true;
       const section = document.querySelector(window.location.hash);
-      section.scrollIntoView();
+      section?.scrollIntoView();
     }
   }
 
@@ -253,6 +253,13 @@ class UserSecurity extends React.Component<UserSecurityProps, UserSecurityState>
     }
 
     const account = get(data, 'individual', null);
+    if (data.error || !account) {
+      return (
+        <MessageBox type="error" withIcon>
+          <FormattedMessage defaultMessage="Could not load security settings. Please try again." id="TIBSecurityLoadError" />
+        </MessageBox>
+      );
+    }
     const twoFactorMethods = get(account, 'twoFactorMethods', []) || [];
 
     return (
